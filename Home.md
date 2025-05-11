@@ -4,7 +4,7 @@ Welcome to the Expert Events wiki! This documentation provides comprehensive inf
 
 ## Project Overview
 Expert Events is a comprehensive event management system with role-based access control for users, managers, and administrators. The platform facilitates event creation, package booking, guest invitations, and work progress tracking.
-
+Link to the application
 [ExpertEvents](http://18.204.202.103/expert-events/login.php)
 
 ## Quick Navigation
