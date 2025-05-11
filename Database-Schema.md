@@ -1,75 +1,81 @@
-# Features Overview
+# Database Schema
 
-Expert Events offers a comprehensive set of features for different user roles:
+Expert Events uses a relational database with the following structure:
 
-## User Features
+![Database Schema Diagram](images/database-schema.png)
 
-### Event Creation
-Users can create new events with detailed information:
-- Event name and description
-- Date and time
-- Location
-- Additional notes
+## Tables Overview
 
-![Event Creation Form](images/event-creation.png)
+### users
+Stores user account information and authentication details.
 
-### Package Booking
-- Browse available service packages
-- View pricing and discounts
-- Book packages for specific events
-- Track booking status
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| full_name | VARCHAR(100) | User's full name |
+| email | VARCHAR(100) | User's email address |
+| username | VARCHAR(50) | Login username |
+| password | VARCHAR(255) | Hashed password |
+| role | ENUM | 'user', 'manager', or 'admin' |
+| is_approved | BOOLEAN | Account approval status |
+| created_at | TIMESTAMP | Account creation time |
 
-### Guest Management
-- Invite guests via email
-- Track RSVPs
-- Manage guest list
+### events
+Contains event details and ownership information.
 
-### Progress Tracking
-- View work progress updates from managers
-- Track event preparation status
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| user_id | INT | Foreign key to users table |
+| name | VARCHAR(100) | Event name |
+| description | TEXT | Event description |
+| date | DATE | Event date |
+| time | TIME | Event time |
+| location | VARCHAR(255) | Event location |
+| created_at | TIMESTAMP | Event creation time |
 
-## Manager Features
+### packages
+Defines available service packages and pricing.
 
-### Booking Management
-- Review incoming bookings
-- Approve or reject booking requests
-- Manage booking details
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| title | VARCHAR(100) | Package title |
+| description | TEXT | Package description |
+| price | DECIMAL | Base price |
+| discount | INT | Discount percentage |
+| created_at | TIMESTAMP | Package creation time |
 
-![Manager Dashboard](images/manager-dashboard.png)
+### bookings
+Records package bookings for specific events.
 
-### Discount Offers
-- Create special discount codes
-- Apply discounts to packages
-- Set discount expiration dates
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| user_id | INT | Foreign key to users table |
+| event_id | INT | Foreign key to events table |
+| package_id | INT | Foreign key to packages table |
+| total_price | DECIMAL | Final price after discount |
+| created_at | TIMESTAMP | Booking time |
 
-### RSVP Tracking
-- Monitor guest responses
-- Generate attendance reports
+### progress_updates
+Tracks work progress for events.
 
-### Work Progress Updates
-- Submit progress reports for assigned events
-- Update clients on event preparation status
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| manager_id | INT | Foreign key to users table |
+| event_id | INT | Foreign key to events table |
+| update_text | TEXT | Progress update content |
+| updated_at | TIMESTAMP | Update time |
 
-## Admin Features
+### guests
+Manages guest invitations and RSVPs.
 
-### User Management
-- Add, edit, and approve user accounts
-- Assign user roles
-- Manage user permissions
-
-![Admin Dashboard](images/admin-dashboard.png)
-
-### Event Oversight
-- Monitor all events in the system
-- Review event details and status
-- Generate event reports
-
-### Package Administration
-- Create and modify event packages
-- Set pricing and discounts
-- Manage package availability
-
-### Progress Monitoring
-- View all work progress updates
-- Track manager performance
-- Ensure timely event preparation
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT | Primary key |
+| event_id | INT | Foreign key to events table |
+| email | VARCHAR(100) | Guest email address |
+| rsvp_status | ENUM | 'yes', 'no', 'maybe', or NULL |
+| created_at | TIMESTAMP | Invitation time |
