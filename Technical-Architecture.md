@@ -69,5 +69,5 @@ Expert_Events_CS623/
 ├── register.php            # Registration page
 ├── logout.php              # Logout script
 └── create_admin.php        # Admin creation script
-└── create_admin.php # Admin creation script
+└── create_admin.php        # Admin creation script
 
