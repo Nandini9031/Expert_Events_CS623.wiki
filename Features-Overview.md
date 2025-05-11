@@ -11,7 +11,7 @@ Users can create new events with detailed information:
 - Location
 - Additional notes
 
-![Event Creation Form](images/event-creation.png)
+<img width="956" alt="user event creat page" src="https://github.com/user-attachments/assets/00417cb4-56d9-4643-8622-970487a80f0d" />
 
 ### Package Booking
 - Browse available service packages
