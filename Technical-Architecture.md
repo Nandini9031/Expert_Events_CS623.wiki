@@ -54,20 +54,20 @@ Expert Events follows a traditional PHP web application architecture with the fo
 ## File Structure
 
 Expert_Events_CS623/
-├── admin/                  # Admin-specific pages
-├── manager/                # Manager-specific pages
-├── user/                   # User-specific pages
-├── includes/               # Shared components and utilities
-│   ├── db.php              # Database connection
-│   ├── header.php          # Common header
-│   └── functions.php       # Helper functions
-├── css/                    # Stylesheets
-├── js/                     # JavaScript files
-├── sql/                    # Database schema
-├── index.php               # Homepage
-├── login.php               # Login page
-├── register.php            # Registration page
-├── logout.php              # Logout script
-└── create_admin.php        # Admin creation script
-└── create_admin.php        # Admin creation script
+├── admin/                  # Admin-specific pages and functionality
+├── manager/                # Event manager-specific pages
+├── user/                   # Regular user/student pages
+├── includes/               # Shared backend components and utilities
+│   ├── db.php              # Database connection configuration
+│   ├── header.php          # Common header template
+│   └── functions.php       # General helper functions
+├── css/                    # Stylesheets (CSS files)
+├── js/                     # JavaScript files for frontend interaction
+├── sql/                    # SQL scripts for database schema and setup
+├── index.php               # Homepage of the website
+├── login.php               # User login interface
+├── register.php            # User registration page
+├── logout.php              # Script for logging out users
+└── create_admin.php        # Initial script to create an admin account
+
 
