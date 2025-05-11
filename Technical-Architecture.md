@@ -2,7 +2,6 @@
 
 Expert Events follows a traditional PHP web application architecture with the following components:
 
-![Technical Architecture Diagram](images/technical-architecture.png)
 
 ## Frontend
 - **HTML/CSS**: Standard markup and styling
