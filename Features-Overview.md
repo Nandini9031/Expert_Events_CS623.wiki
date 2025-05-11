@@ -35,7 +35,8 @@ Users can create new events with detailed information:
 - Approve or reject booking requests
 - Manage booking details
 
-![Manager Dashboard](images/manager-dashboard.png)
+![Manager Dashboard] 
+<img width="953" alt="manager dashboard" src="https://github.com/user-attachments/assets/5ebc2e91-1a1b-4660-a8fd-b3ef099e6a8f" />
 
 ### Discount Offers
 - Create special discount codes
@@ -57,7 +58,7 @@ Users can create new events with detailed information:
 - Assign user roles
 - Manage user permissions
 
-![Admin Dashboard](images/admin-dashboard.png)
+![Admin Dashboard]<img width="956" alt="admin dashboard" src="https://github.com/user-attachments/assets/01ea12da-c89e-4b1b-8734-baec13f6080f" />
 
 ### Event Oversight
 - Monitor all events in the system
